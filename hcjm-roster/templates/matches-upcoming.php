@@ -17,6 +17,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 $days_cs = [ 1 => 'Po', 2 => 'Út', 3 => 'St', 4 => 'Čt', 5 => 'Pá', 6 => 'So', 7 => 'Ne' ];
 ?>
 <div class="hcjm hcjm-matches hcjm-matches-upcoming">
+    <?php
+    // Calendar subscribe URL — single team, multi-team (use first), or all.
+    $ical_team_id = $team_id ?? ( isset( $team_ids ) ? (int) reset( $team_ids ) : 0 );
+    $ical_season  = $atts['season'] ?? HCJM_Matches::current_season();
+    ?>
+    <?php if ( $ical_team_id ) : ?>
+    <div class="hcjm-cal-bar">
+        <a class="hcjm-cal-subscribe"
+           href="<?php echo esc_url( HCJM_ICal::team_webcal_url( $ical_team_id, $ical_season ) ); ?>"
+           title="<?php esc_attr_e( 'Přihlásit se k odběru kalendáře (WebCal)', HCJM_TEXT_DOMAIN ); ?>">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <?php esc_html_e( 'Přihlásit k odběru', HCJM_TEXT_DOMAIN ); ?>
+        </a>
+        <a class="hcjm-cal-download"
+           href="<?php echo esc_url( HCJM_ICal::team_url( $ical_team_id, $ical_season ) ); ?>"
+           download="hcjm-matches.ics"
+           title="<?php esc_attr_e( 'Stáhnout jako .ics soubor', HCJM_TEXT_DOMAIN ); ?>">
+            <?php esc_html_e( 'Stáhnout .ics', HCJM_TEXT_DOMAIN ); ?>
+        </a>
+    </div>
+    <?php endif; ?>
     <?php if ( empty( $matches ) ) : ?>
         <p class="hcjm-empty">
             <?php esc_html_e( 'Žádné nadcházející zápasy.', HCJM_TEXT_DOMAIN ); ?>
@@ -89,6 +110,12 @@ $days_cs = [ 1 => 'Po', 2 => 'Út', 3 => 'St', 4 => 'Čt', 5 => 'Pá', 6 => 'So'
                             <span class="hcjm-cancelled"><?php esc_html_e( 'Zrušeno', HCJM_TEXT_DOMAIN ); ?></span>
                         <?php else : ?>
                             <span class="hcjm-planned"><?php esc_html_e( 'Plánováno', HCJM_TEXT_DOMAIN ); ?></span>
+                            <a class="hcjm-cal-match-icon"
+                               href="<?php echo esc_url( HCJM_ICal::match_url( $match->id ) ); ?>"
+                               download="hcjm-match.ics"
+                               title="<?php esc_attr_e( 'Přidat do kalendáře', HCJM_TEXT_DOMAIN ); ?>">
+                                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </a>
                         <?php endif; ?>
                     </div>
                 </div>

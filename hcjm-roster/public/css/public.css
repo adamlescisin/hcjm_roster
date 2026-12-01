@@ -791,6 +791,47 @@
   line-height: 1;
 }
 
+/* Calendar subscribe bar */
+.hcjm-cal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.hcjm-cal-subscribe {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-accent, #5b8ef0);
+  text-decoration: none;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  transition: opacity 0.15s;
+}
+.hcjm-cal-subscribe:hover { opacity: 0.75; }
+.hcjm-cal-download {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+.hcjm-cal-download:hover { opacity: 0.75; }
+
+/* Per-match calendar icon */
+.hcjm-cal-match-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  opacity: 0.6;
+  transition: opacity 0.15s;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.hcjm-cal-match-icon:hover { opacity: 1; }
+
 /* Planned status */
 .hcjm-planned {
   font-size: 0.72rem;
